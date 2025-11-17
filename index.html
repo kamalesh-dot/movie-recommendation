@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moviemax - Smart Movie Recommendations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <h3>Welcome Back</h3>
+                <form id="loginFormElement">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            
+            <div id="signupForm" class="auth-form">
+                <h3>Join Moviemax</h3>
+                <form id="signupFormElement">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <span>Moviemax</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search movies, genres, actors..." class="search-input">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="date-time">
+                    <div id="currentTime">19:41 AM</div>
+                    <div id="currentDate">Thursday 11-09-2021</div>
+                </div>
+                <div id="userAuth">
+                    <button id="authBtn" class="auth-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </button>
+                </div>
+                <div id="userProfile" class="user-profile hidden">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="userName"></span>
+                    <div class="user-menu">
+                        <button id="watchlistBtn"><i class="fas fa-bookmark"></i> Watchlist</button>
+                        <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Filters -->
+        <section class="quick-filters">
+            <div class="filter-category">
+                <label>Language:</label>
+                <select id="languageFilter" class="filter-select">
+                    <option value="All">All Languages</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Malayalam">Malayalam</option>
+                </select>
+            </div>
+            <div class="filter-category">
+                <label>Genre:</label>
+                <select id="genreFilter" class="filter-select">
+                    <option value="">All Genres</option>
+                </select>
+            </div>
+            <div class="filter-category">
+                <label>Year:</label>
+                <select id="yearFilter" class="filter-select">
+                    <option value="">All Years</option>
+                </select>
+            </div>
+            <div class="filter-category">
+                <label>Rating:</label>
+                <select id="ratingFilter" class="filter-select">
+                    <option value="">All Ratings</option>
+                    <option value="7">7+ ⭐</option>
+                    <option value="8">8+ ⭐</option>
+                    <option value="9">9+ ⭐</option>
+                </select>
+            </div>
+            <button class="clear-filters" onclick="app.clearFilters()">
+                <i class="fas fa-times"></i> Clear
+            </button>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Featured Movie -->
+            <section class="featured-section">
+                <div class="featured-movie" id="featuredBackdrop">
+                    <div class="featured-overlay"></div>
+                    <div class="featured-content">
+                        <div class="movie-badge" id="featuredBadge">Featured</div>
+                        <h1 class="movie-title" id="featuredTitle">Spider-Man (2002)</h1>
+                        <div class="movie-meta">
+                            <span class="meta-item" id="featuredLanguage">English</span>
+                            <span class="meta-item" id="featuredYear">2002</span>
+                            <span class="meta-item" id="featuredDuration">121 min</span>
+                        </div>
+                        <div class="rating">
+                            <span class="stars" id="featuredStars">★★★★★</span>
+                            <span class="rating-number" id="featuredRating">8.7/10</span>
+                        </div>
+                        <p class="movie-description" id="featuredDescription">
+                            After being bitten by a genetically altered spider, nerdy high school student Peter Parker is endowed with amazing powers.
+                        </p>
+                        <div class="movie-actions">
+                            <button class="btn-primary" id="watchTrailerBtn">
+                                <i class="fas fa-play"></i> Watch Trailer
+                            </button>
+                            <button class="btn-secondary" id="addToWatchlistBtn">
+                                <i class="fas fa-plus"></i> Add to Watchlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Sections -->
+            <div class="content-sections">
+                <!-- Recommendations -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-star"></i>
+                            Recommended For You
+                        </h2>
+                        <div class="section-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid" title="Grid View">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="list" title="List View">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommendations-grid" id="recommendationsGrid">
+                        <div class="loading-state">
+                            <div class="loading-spinner"></div>
+                            <p>Finding your perfect movies...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Watchlist Section -->
+                <section class="content-section watchlist-section hidden">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-bookmark"></i>
+                            My Watchlist
+                        </h2>
+                        <span class="watchlist-count" id="watchlistCount">0 movies</span>
+                    </div>
+                    <div class="watchlist-grid" id="watchlistGrid"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Trailer Modal -->
+        <div id="trailerModal" class="modal">
+            <div class="modal-content trailer-modal">
+                <span class="close-btn">&times;</span>
+                <div id="trailerContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
